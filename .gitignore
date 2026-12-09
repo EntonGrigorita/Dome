@@ -1,0 +1,26 @@
+# os
+.DS_Store
+Thumbs.db
+
+# python
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# rust
+target/
+**/*.rs.bk
+*.pdb
+
+# node
+node_modules/
+.eslintcache
+*.tsbuildinfo
+
+# ide - editor
+.vscode/
+.idea/
+
+# secrets
+.env
