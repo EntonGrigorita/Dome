@@ -10,11 +10,15 @@ __pycache__/
 
 # rust
 target/
+gen/
+binaries/
 **/*.rs.bk
 *.pdb
+Cargo.lock
 
 # node
 node_modules/
+dist/
 .eslintcache
 *.tsbuildinfo
 
