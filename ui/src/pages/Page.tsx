@@ -8,7 +8,7 @@ function Page() {
 
   return (
     <section className="h-full">
-      <PanelChip panel={panel} onPanelSelect={setPanel} />
+      <PanelChip activePanel={panel} onPanelSelect={setPanel} />
 
       {panel === "upload" && <UploadPanel />}
     </section>
