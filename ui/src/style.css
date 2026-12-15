@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+html,
+body,
+#root {
+  @apply h-full w-full;
+}
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #1a1a1a;
+  --color-primary: #044bff;
+  --color-primary-foreground: #ffffff;
+  --color-muted: #f2f5ff;
+  --color-muted-foreground: #5a6380;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #e9ebf0;
+}
