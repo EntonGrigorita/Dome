@@ -1,8 +1,8 @@
 [package]
-name = "app"
+name = "Dome"
 version = "0.1.0"
-description = "A Tauri App"
-authors = ["you"]
+description = "AI-powered explorer for scientific papers — extracts structured data (subfield, instruments, key findings...) from arXiv or self uploaded papers and visualizes how they connect"
+authors = ["EntonGrigorita"]
 license = ""
 repository = ""
 edition = "2024"

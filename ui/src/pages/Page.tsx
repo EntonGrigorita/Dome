@@ -1,25 +1,21 @@
-import { useState } from "react";
-import PanelChip from "@/components/PanelChip/PanelChip";
-import UploadPanel from "@/panels/UploadPanel";
-import SummaryPanel from "@/panels/SummaryPanel";
-import TagsPanel from "@/panels/TagsPanel";
-import AnalysisPanel from "@/panels/AnalysisPanel";
-import GraphPanel from "@/panels/GarphPanel";
-import type { PanelId } from "@/types/panels";
+import { useNavigationStore } from "@/stores/navigationStore";
+import UploadTab from "@/tabs/UploadTab";
+import SummaryTab from "@/tabs/SummaryTab";
+import TagsTab from "@/tabs/TagsTab";
+import AnalysisTab from "@/tabs/AnalysisTab";
+import GraphTab from "@/tabs/GraphTab";
 
 function Page() {
-  const [panel, setPanel] = useState<PanelId>("upload");
+  const activeTab = useNavigationStore((state) => state.activeTab);
 
   return (
-    <section className="h-full">
-      <PanelChip activePanel={panel} onPanelSelect={setPanel} />
-
-      {panel === "upload" && <UploadPanel />}
-      {panel === "summary" && <SummaryPanel />}
-      {panel === "tags" && <TagsPanel />}
-      {panel === "analysis" && <AnalysisPanel />}
-      {panel === "graph" && <GraphPanel />}
-    </section>
+    <>
+      {activeTab === "upload" && <UploadTab />}
+      {activeTab === "summary" && <SummaryTab />}
+      {activeTab === "tags" && <TagsTab />}
+      {activeTab === "analysis" && <AnalysisTab />}
+      {activeTab === "graph" && <GraphTab />}
+    </>
   );
 }
 

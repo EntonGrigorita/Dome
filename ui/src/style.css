@@ -7,6 +7,7 @@ body,
 }
 
 @theme {
+  --font-sans: "Inter Variable", sans-serif;
   --color-background: #ffffff;
   --color-foreground: #1a1a1a;
   --color-primary: #044bff;
@@ -16,4 +17,26 @@ body,
   --color-destructive: #dc2626;
   --color-destructive-foreground: #ffffff;
   --color-border: #e9ebf0;
+}
+
+body {
+  @apply bg-background text-foreground;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #0f1115;
+    --color-foreground: #e8eaf0;
+    --color-primary: #6b93ff;
+    --color-primary-foreground: #0b0d12;
+    --color-muted: #1a1f2e;
+    --color-muted-foreground: #9aa3bf;
+    --color-destructive: #f87171;
+    --color-destructive-foreground: #1f0a0a;
+    --color-border: #2a2f3d;
+  }
 }
