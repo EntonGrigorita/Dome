@@ -8,6 +8,7 @@ body,
 
 @theme {
   --font-sans: "Inter Variable", sans-serif;
+  --font-manrope: "Manrope Variable", sans-serif;
   --color-background: #ffffff;
   --color-foreground: #1a1a1a;
   --color-primary: #044bff;
@@ -31,8 +32,8 @@ body {
   :root {
     --color-background: #0f1115;
     --color-foreground: #e8eaf0;
-    --color-primary: #6b93ff;
-    --color-primary-foreground: #0b0d12;
+    --color-primary: #044bff;
+    --color-primary-foreground: #e8eaf0;
     --color-muted: #1a1f2e;
     --color-muted-foreground: #9aa3bf;
     --color-destructive: #f87171;

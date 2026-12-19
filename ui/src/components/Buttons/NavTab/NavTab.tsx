@@ -1,4 +1,11 @@
-import type { NavTabProps } from "@/types/navtab";
+import type { Icon } from "@tabler/icons-react";
+
+export interface NavTabProps {
+  label: string;
+  icon: Icon;
+  isActive: boolean;
+  onNavTabClick: () => void;
+}
 
 function NavTab({ label, icon: Icon, isActive, onNavTabClick }: NavTabProps) {
   return (

@@ -2,7 +2,7 @@ import NavTab from "@/components/Buttons/NavTab/NavTab";
 import { useNavigationStore } from "@/stores/navigationStore";
 import type { Icon } from "@tabler/icons-react";
 import {
-  IconUpload,
+  IconCloudUpload,
   IconFileText,
   IconTag,
   IconAnalyze,
@@ -10,7 +10,7 @@ import {
 } from "@tabler/icons-react";
 
 const navTabList: { label: string; icon: Icon }[] = [
-  { label: "upload", icon: IconUpload },
+  { label: "upload", icon: IconCloudUpload },
   { label: "summary", icon: IconFileText },
   { label: "tags", icon: IconTag },
   { label: "analysis", icon: IconAnalyze },
@@ -28,6 +28,7 @@ function Header() {
     >
       {navTabList.map((element) => (
         <NavTab
+          key={element.label}
           label={element.label}
           icon={element.icon}
           isActive={activeTab === element.label}
