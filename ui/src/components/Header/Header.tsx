@@ -2,7 +2,7 @@ import NavTab from "@/components/Buttons/NavTab/NavTab";
 import { useNavigationStore } from "@/stores/navigationStore";
 import type { Icon } from "@tabler/icons-react";
 import {
-  IconCloudUpload,
+  IconFilePlus,
   IconFileText,
   IconTag,
   IconAnalyze,
@@ -10,7 +10,7 @@ import {
 } from "@tabler/icons-react";
 
 const navTabList: { label: string; icon: Icon }[] = [
-  { label: "upload", icon: IconCloudUpload },
+  { label: "upload", icon: IconFilePlus },
   { label: "summary", icon: IconFileText },
   { label: "tags", icon: IconTag },
   { label: "analysis", icon: IconAnalyze },
@@ -24,7 +24,7 @@ function Header() {
   return (
     <header
       data-tauri-drag-region
-      className="h-10 bg-background flex flex-row gap-1 justify-center items-center"
+      className="h-11 bg-background flex flex-row gap-1 justify-center items-center border-b border-b-border/25"
     >
       {navTabList.map((element) => (
         <NavTab
