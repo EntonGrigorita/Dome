@@ -1,6 +1,10 @@
 import "@fontsource-variable/manrope";
 
-function UploadButton() {
+interface UploadButtonProps {
+  onFileUpload: (files: FileList) => void;
+}
+
+function UploadButton({ onFileUpload }: UploadButtonProps) {
   return (
     <label
       className="px-7 py-2.5 bg-primary text-primary-foreground first-letter:uppercase rounded-xl text-base font-manrope font-medium
@@ -13,7 +17,10 @@ function UploadButton() {
         multiple
         accept=".pdf,.docx,.txt"
         hidden
-        onChange={() => console.log("cambiato")}
+        onChange={(event) => {
+          if (event.target.files) onFileUpload(event.target.files);
+          event.target.value = "";
+        }}
       />
     </label>
   );

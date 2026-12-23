@@ -1,11 +1,11 @@
 import { create } from "zustand";
 
-interface navigationStore {
+interface NavigationStore {
   activeTab: string;
-  setActiveTab: (activeTab: string) => void;
+  setActiveTab: (clickedTab: string) => void;
 }
 
-export const useNavigationStore = create<navigationStore>((set) => ({
+export const useNavigationStore = create<NavigationStore>((set) => ({
   activeTab: "upload",
-  setActiveTab: (activeTab) => set({ activeTab }),
+  setActiveTab: (clickedTab) => set({ activeTab: clickedTab }),
 }));
