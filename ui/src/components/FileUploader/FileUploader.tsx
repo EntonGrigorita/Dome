@@ -24,7 +24,7 @@ function FileUploader() {
       );
 
       if (accepted) {
-        add({ id: file.name, file });
+        add({ id: crypto.randomUUID(), file });
       } else {
         setWrongExtension(true);
       }
