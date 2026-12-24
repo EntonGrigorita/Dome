@@ -9,7 +9,7 @@ export interface NavTabProps {
 
 function NavTab({ label, icon: Icon, isActive, onNavTabClick }: NavTabProps) {
   return (
-    <div
+    <button
       className={`flex flex-row gap-1.5 h-7 rounded-md justify-center items-center px-3
       ${
         isActive
@@ -20,7 +20,7 @@ function NavTab({ label, icon: Icon, isActive, onNavTabClick }: NavTabProps) {
     >
       <Icon className="size-4 text-icon" aria-hidden="true" />
       <p className="text-xs text-foreground font-medium">{label}</p>
-    </div>
+    </button>
   );
 }
 

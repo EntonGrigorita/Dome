@@ -1,5 +1,5 @@
 import type { StoredFile } from "@/types/file";
-import UploadedFile from "@/components/UploadedFile/UploadedFile";
+import UploadedFile from "./UploadedFile/UploadedFile";
 import { formatFileSize } from "@/utils/utils";
 
 interface FileManagerProps {
@@ -8,7 +8,7 @@ interface FileManagerProps {
 
 function FileManager({ files }: FileManagerProps) {
   return (
-    <div className="flex flex-col gap-3 w-full my-10 h-3/7">
+    <div className="flex flex-col flex-1 gap-3 w-full my-10 h-auto">
       <p className="font-sans text-muted-foreground text-xs">File manager</p>
       <div className="flex flex-col gap-3">
         {files.map((file) => (

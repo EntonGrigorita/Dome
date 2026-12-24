@@ -17,7 +17,7 @@ function UploadedFile({ id, name, size }: UploadedFileProps) {
   const remove = useFileStore((state) => state.remove);
 
   return (
-    <div className="flex items-center justify-between p-3 border-border border rounded-xl">
+    <div className="flex items-center justify-between p-3 border-border/25 border rounded-xl">
       <div className="flex justify-center items-center gap-3">
         {name.toLowerCase().endsWith("pdf") ? (
           <IconFileTypePdf />

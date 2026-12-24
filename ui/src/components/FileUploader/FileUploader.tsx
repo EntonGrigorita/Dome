@@ -39,7 +39,7 @@ function FileUploader() {
 
   return (
     <div
-      className={`w-full ${files.length !== 0 ? "h-2/7" : "h-4/7"}`}
+      className="w-full h-auto flex-1"
       onDragEnter={() => setIsDragging(true)}
       onDragOver={(event) => event.preventDefault()}
       onDragLeave={(event) => handleOnDragLeave(event)}
