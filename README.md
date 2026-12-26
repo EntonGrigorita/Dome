@@ -1,6 +1,6 @@
 # Dome
 
-Dome is a desktop app for **analyzing scientific papers**. Users upload one or more research PDFs and, with the help of AI, get for each file:
+Dome is a desktop app for **analyzing scientific papers**. Users upload one or more research PDFs/DOCXs/TXTs and, with the help of AI, get for each file:
 
 - a **summary**;
 - **tags**;
@@ -11,6 +11,8 @@ A **graph** then shows how the topics of the different papers connect to each ot
 The AI model is selectable: a local model or an enterprise model (Claude, ChatGPT, DeepSeek and others).
 
 Supported platforms: **macOS, Windows and Linux**.
+
+` **Early development** (started December 2026). The AI features are not implemented yet.`
 
 ## Stack
 
