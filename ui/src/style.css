@@ -17,7 +17,9 @@ body,
   --color-muted-foreground: #5a6380;
   --color-destructive: #dc2626;
   --color-destructive-foreground: #ffffff;
-  --color-border: #4e5362;
+  --color-success: #15803d;
+  --color-success-foreground: #ffffff;
+  --color-border: #d9deeb;
   --color-icon: #044bff;
 }
 
@@ -38,7 +40,9 @@ body {
     --color-muted: #1a1f2e;
     --color-muted-foreground: #9aa3bf;
     --color-destructive: #f87171;
-    --color-destructive-foreground: #ffffff;
+    --color-destructive-foreground: #0f1115;
+    --color-success: #4ade80;
+    --color-success-foreground: #0f1117;
     --color-border: #4e5362;
     --color-icon: #7aa2ff;
   }

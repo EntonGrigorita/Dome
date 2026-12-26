@@ -1,33 +1,75 @@
 import { useState } from "react";
-import { IconPlayerPlayFilled, IconLoaderQuarter } from "@tabler/icons-react";
+import {
+  type Icon,
+  IconPlayerPlayFilled,
+  IconLoaderQuarter,
+  IconCheck,
+  IconX,
+} from "@tabler/icons-react";
+
+type Status = "idle" | "loading" | "success" | "error";
+
+const statusConfiguration: Record<
+  Status,
+  {
+    label: string;
+    icon: Icon;
+    style: string;
+    iconStyle?: string;
+  }
+> = {
+  idle: {
+    label: "Analyze",
+    icon: IconPlayerPlayFilled,
+    style: "bg-primary text-primary-foreground",
+  },
+  loading: {
+    label: "Analyzing...",
+    icon: IconLoaderQuarter,
+    style: "bg-primary text-primary-foreground",
+    iconStyle: "animate-spin",
+  },
+  success: {
+    label: "Success",
+    icon: IconCheck,
+    style: "bg-success text-success-foreground",
+  },
+  error: {
+    label: "Error",
+    icon: IconX,
+    style: "bg-destructive text-destructive-foreground",
+  },
+};
 
 function AnalysisButton() {
-  const [loading, setLoading] = useState<boolean>(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const {
+    label,
+    icon: StatusIcon,
+    style,
+    iconStyle,
+  } = statusConfiguration[status];
 
   async function handleClick() {
-    setLoading(true);
+    setStatus("loading");
     try {
       await new Promise((resolve) => setTimeout(resolve, 2000));
     } catch {
-      console.log("error");
+      setStatus("error");
     } finally {
-      setLoading(false);
+      setStatus("success");
     }
   }
 
   return (
     <button
       type="button"
-      className="px-5.5 py-2.5 bg-primary text-primary-foreground text-base first-letter:uppercase rounded-xl flex gap-2 justify-center items-center hover:cursor-pointer hover:bg-primary/75"
+      className={`flex gap-2 justify-center items-center px-4 h-9 text-sm rounded-lg enabled:cursor-pointer ${style}`}
       onClick={() => void handleClick()}
-      disabled={loading}
+      disabled={status !== "idle"}
     >
-      {loading ? (
-        <IconLoaderQuarter className="size-4 text-primary-foreground animate-spin" />
-      ) : (
-        <IconPlayerPlayFilled className="size-4 text-primary-foreground" />
-      )}
-      {loading ? "Analyzing..." : "Start analysis"}
+      <StatusIcon className={`size-4 ${iconStyle}`} aria-hidden="true" />
+      {label}
     </button>
   );
 }

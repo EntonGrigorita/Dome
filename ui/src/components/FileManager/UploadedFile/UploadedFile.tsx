@@ -2,10 +2,16 @@ import {
   IconFileTypePdf,
   IconFileTypeDocx,
   IconFileTypeTxt,
-  IconFile,
   IconX,
+  type Icon,
 } from "@tabler/icons-react";
 import { useFileStore } from "@/stores/fileStore";
+
+const extensionIcon: Record<string, Icon> = {
+  pdf: IconFileTypePdf,
+  docx: IconFileTypeDocx,
+  txt: IconFileTypeTxt,
+};
 
 interface UploadedFileProps {
   id: string;
@@ -16,18 +22,13 @@ interface UploadedFileProps {
 function UploadedFile({ id, name, size }: UploadedFileProps) {
   const remove = useFileStore((state) => state.remove);
 
+  const extension = name.split(".").pop()?.toLowerCase() ?? "";
+  const FileIcon = extensionIcon[extension];
+
   return (
-    <div className="flex items-center justify-between p-3 border-border/25 border rounded-xl">
+    <div className="flex items-center justify-between p-3 border-border border rounded-xl">
       <div className="flex justify-center items-center gap-3">
-        {name.toLowerCase().endsWith("pdf") ? (
-          <IconFileTypePdf />
-        ) : name.toLowerCase().endsWith("docx") ? (
-          <IconFileTypeDocx />
-        ) : name.toLowerCase().endsWith("txt") ? (
-          <IconFileTypeTxt />
-        ) : (
-          <IconFile />
-        )}
+        <FileIcon />
         <p className="text-foreground text-sm">{name}</p>
       </div>
 
