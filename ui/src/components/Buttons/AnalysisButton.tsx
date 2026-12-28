@@ -6,6 +6,7 @@ import {
   IconCheck,
   IconX,
 } from "@tabler/icons-react";
+import { useNavigationStore } from "@/stores/navigationStore";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -49,15 +50,19 @@ function AnalysisButton() {
     style,
     iconStyle,
   } = statusConfiguration[status];
+  const setTabsEnabled = useNavigationStore((state) => state.setTabsEnabled);
 
   async function handleClick() {
     setStatus("loading");
+    setTabsEnabled(false);
     try {
       await new Promise((resolve) => setTimeout(resolve, 2000));
+
+      setStatus("success");
+      setTabsEnabled(true);
     } catch {
       setStatus("error");
-    } finally {
-      setStatus("success");
+      setTabsEnabled(false);
     }
   }
 

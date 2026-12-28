@@ -13,13 +13,13 @@ const extensionIcon: Record<string, Icon> = {
   txt: IconFileTypeTxt,
 };
 
-interface UploadedFileProps {
+interface FileItemProps {
   id: string;
   name: string;
   size: string;
 }
 
-function UploadedFile({ id, name, size }: UploadedFileProps) {
+function FileItem({ id, name, size }: FileItemProps) {
   const remove = useFileStore((state) => state.remove);
 
   const extension = name.split(".").pop()?.toLowerCase() ?? "";
@@ -28,12 +28,12 @@ function UploadedFile({ id, name, size }: UploadedFileProps) {
   return (
     <div className="flex items-center justify-between p-3 border-border border rounded-xl">
       <div className="flex justify-center items-center gap-3">
-        <FileIcon />
-        <p className="text-foreground text-sm">{name}</p>
+        <FileIcon className="size-4" />
+        <p className="text-foreground text-xs font-manrope">{name}</p>
       </div>
 
       <div className="flex justify-center items-center gap-3">
-        <p className="text-sm text-muted-foreground">{size}</p>
+        <p className="text-xs text-muted-foreground">{size}</p>
 
         <button
           type="button"
@@ -48,4 +48,4 @@ function UploadedFile({ id, name, size }: UploadedFileProps) {
   );
 }
 
-export default UploadedFile;
+export default FileItem;

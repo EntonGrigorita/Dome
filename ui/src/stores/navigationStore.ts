@@ -1,15 +1,16 @@
 import { create } from "zustand";
+import { type TabId } from "@/types/tab";
 
 interface NavigationStore {
-  activeTab: string;
+  clickedTab: TabId;
   areTabsEnabled: boolean;
   setTabsEnabled: (enabled: boolean) => void;
-  setActiveTab: (clickedTab: string) => void;
+  setClickedTab: (clickedTab: TabId) => void;
 }
 
 export const useNavigationStore = create<NavigationStore>((set) => ({
-  activeTab: "upload",
+  clickedTab: "upload",
   areTabsEnabled: false,
   setTabsEnabled: (enabled) => set({ areTabsEnabled: enabled }),
-  setActiveTab: (clickedTab) => set({ activeTab: clickedTab }),
+  setClickedTab: (selectedTab) => set({ clickedTab: selectedTab }),
 }));

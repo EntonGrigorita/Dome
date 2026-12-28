@@ -1,21 +1,24 @@
 import { useNavigationStore } from "@/stores/navigationStore";
 import UploadTab from "@/tabs/UploadTab";
-import SummaryTab from "@/tabs/SummaryTab";
-import TagsTab from "@/tabs/TagsTab";
-import AnalysisTab from "@/tabs/AnalysisTab";
-import GraphTab from "@/tabs/GraphTab";
+import FileSideBar from "@/components/FileSideBar/FileSideBar";
+import { useFileStore } from "@/stores/fileStore";
+import { type ComponentType } from "react";
+import type { TabId } from "@/types/tab";
+
+const pages: Record<TabId, ComponentType> = {
+  upload: UploadTab,
+};
 
 function Page() {
-  const activeTab = useNavigationStore((state) => state.activeTab);
+  const clickedTab = useNavigationStore((state) => state.clickedTab);
+  const files = useFileStore((state) => state.files);
+  const ActivePage = pages[clickedTab];
 
   return (
-    <>
-      {activeTab === "upload" && <UploadTab />}
-      {activeTab === "summary" && <SummaryTab />}
-      {activeTab === "tags" && <TagsTab />}
-      {activeTab === "analysis" && <AnalysisTab />}
-      {activeTab === "graph" && <GraphTab />}
-    </>
+    <section className="h-full flex flex-row overflow-hidden">
+      {files.length !== 0 && <FileSideBar files={files} />}
+      <ActivePage />
+    </section>
   );
 }
 
