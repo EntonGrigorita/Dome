@@ -16,9 +16,14 @@ function FileSideBar({ files }: FileSideBarProps) {
         <p className="text-foreground text-xs font-manrope">All files</p>
       </div>
       <span className="border-b border-b-border"></span>
-      <div className="flex flex-col overflow-y-auto overscroll-contain">
+      <div className="flex flex-col gap-0.5 overflow-y-auto overscroll-contain">
         {files.map((file) => (
-          <FileItem key={file.id} name={file.file.name} status={file.status} />
+          <FileItem
+            key={file.id}
+            id={file.id}
+            name={file.file.name}
+            status={file.status}
+          />
         ))}
       </div>
     </div>
