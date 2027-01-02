@@ -35,14 +35,13 @@ function FileItem({ id, name, size }: FileItemProps) {
       <div className="flex justify-center items-center gap-3">
         <p className="text-xs text-muted-foreground">{size}</p>
 
-        <button
-          type="button"
+        <div
           onClick={() => remove(id)}
           aria-label={`Rimuovi ${name}`}
           className="text-muted-foreground hover:text-destructive hover:cursor-pointer"
         >
           <IconX className="size-4" />
-        </button>
+        </div>
       </div>
     </div>
   );

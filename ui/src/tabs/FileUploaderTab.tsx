@@ -2,10 +2,13 @@ import { useState } from "react";
 import { IconFilePlus } from "@tabler/icons-react";
 import UploadButton from "@/components/Buttons/UploadButton";
 import { useFileStore, addFiles } from "@/stores/fileStore";
+import { useNavigationStore } from "@/stores/navigationStore";
+import { FILE_MANAGER } from "@/types/tab";
 
-function FileUploader() {
+function FileUploaderTab() {
   const [isDragging, setIsDragging] = useState(false);
   const files = useFileStore((state) => state.files);
+  const setClickedTab = useNavigationStore((state) => state.setClickedTab);
 
   function handleOnDragLeave(event: React.DragEvent<HTMLDivElement>) {
     if (!event.currentTarget.contains(event.relatedTarget as Node))
@@ -16,6 +19,7 @@ function FileUploader() {
     event.preventDefault();
     setIsDragging(false);
     addFiles(event.dataTransfer.files);
+    setClickedTab(FILE_MANAGER);
   }
 
   return (
@@ -55,4 +59,4 @@ function FileUploader() {
   );
 }
 
-export default FileUploader;
+export default FileUploaderTab;

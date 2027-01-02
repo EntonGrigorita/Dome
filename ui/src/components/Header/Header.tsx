@@ -1,5 +1,12 @@
 import NavigationTab from "./NavigationTab";
-import type { TabId } from "@/types/tab";
+import {
+  type TabId,
+  SUMMARY,
+  TAGS,
+  ANALYSIS,
+  GRAPH,
+  SETTINGS,
+} from "@/types/tab";
 import { useNavigationStore } from "@/stores/navigationStore";
 import type { Icon } from "@tabler/icons-react";
 import {
@@ -7,13 +14,14 @@ import {
   IconTag,
   IconAnalyze,
   IconChartDots3,
+  IconSettings,
 } from "@tabler/icons-react";
 
 const navigationTabList: { id: TabId; icon: Icon }[] = [
-  { id: "summary", icon: IconFileText },
-  { id: "tags", icon: IconTag },
-  { id: "analysis", icon: IconAnalyze },
-  { id: "graph", icon: IconChartDots3 },
+  { id: SUMMARY, icon: IconFileText },
+  { id: TAGS, icon: IconTag },
+  { id: ANALYSIS, icon: IconAnalyze },
+  { id: GRAPH, icon: IconChartDots3 },
 ];
 
 function Header() {
@@ -24,18 +32,29 @@ function Header() {
   return (
     <header
       data-tauri-drag-region
-      className="h-11 bg-background flex flex-row gap-1 justify-center items-center border-b border-b-border"
+      className="h-11 bg-background flex flex-row justify-center items-center border-b border-b-border "
     >
-      {navigationTabList.map((element) => (
+      <div className="flex flex-row gap-1 justify-center items-center">
+        {navigationTabList.map((element) => (
+          <NavigationTab
+            key={element.id}
+            label={element.id}
+            icon={element.icon}
+            isActive={activeTab === element.id}
+            isDisabled={!areTabsEnabled}
+            onNavTabClick={() => setClickedTab(element.id)}
+          />
+        ))}
+      </div>
+      <span className="absolute right-2">
         <NavigationTab
-          key={element.id}
-          label={element.id}
-          icon={element.icon}
-          isActive={activeTab === element.id}
-          isDisabled={element.id !== "upload" && !areTabsEnabled}
-          onNavTabClick={() => setClickedTab(element.id)}
+          label=""
+          icon={IconSettings}
+          isActive={false}
+          isDisabled={false}
+          onNavTabClick={() => setClickedTab(SETTINGS)}
         />
-      ))}
+      </span>
     </header>
   );
 }

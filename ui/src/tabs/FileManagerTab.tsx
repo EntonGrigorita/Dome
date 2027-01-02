@@ -1,13 +1,11 @@
-import type { StoredFile } from "@/types/file";
-import FileItem from "./FileItem";
+import FileItem from "@/components/FileManager/FileItem";
 import AnalysisButton from "@/components/Buttons/AnalysisButton";
 import { formatFileSize } from "@/utils/utils";
+import { useFileStore } from "@/stores/fileStore";
 
-interface FileManagerProps {
-  files: StoredFile[];
-}
+function FileManagerTab() {
+  const files = useFileStore((state) => state.files);
 
-function FileManager({ files }: FileManagerProps) {
   return (
     <div className="flex flex-col gap-3 w-full h-full p-5">
       <p className="font-medium text-muted-foreground text-xs">File manager</p>
@@ -28,4 +26,4 @@ function FileManager({ files }: FileManagerProps) {
   );
 }
 
-export default FileManager;
+export default FileManagerTab;
